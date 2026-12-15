@@ -2,6 +2,7 @@ import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { HapticTab } from "@/components/haptic-tab";
+import { SlidingTabBar } from "@/components/sliding-tab-bar";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { Platform } from "react-native";
 import { useColors } from "@/hooks/use-colors";
@@ -14,6 +15,9 @@ export default function TabLayout() {
 
   return (
     <Tabs
+      tabBar={(props) => (
+        <SlidingTabBar {...props} color={colors.tint} bottomPadding={bottomPadding} />
+      )}
       screenOptions={{
         tabBarActiveTintColor: colors.tint,
         headerShown: false,
